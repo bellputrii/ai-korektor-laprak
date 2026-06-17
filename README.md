@@ -9,62 +9,96 @@
 
 ## 🚀 Overview
 
-**AI Korektor Laporan Praktikum** adalah sistem berbasis *Google Gemini AI* yang dirancang untuk melakukan **koreksi otomatis laporan praktikum mahasiswa** dalam format PDF, DOCX, dan TXT.
+**AI Korektor Laporan Praktikum** adalah sistem berbasis **Google Gemini AI** untuk melakukan koreksi otomatis laporan praktikum mahasiswa dalam format `.pdf`, `.docx`, dan `.txt`.
 
 Sistem ini mampu:
-- Membaca banyak file laporan dalam satu folder
-- Mengelompokkan file menjadi batch processing
-- Mengirim isi laporan ke Gemini AI
-- Menghasilkan evaluasi berbasis standar laporan ilmiah
+
+* Membaca banyak file dalam satu folder
+* Melakukan batch processing otomatis
+* Mengirim data ke Gemini AI
+* Menghasilkan evaluasi berbasis standar laporan ilmiah
 
 ---
 
 ## ⚙️ Features
 
-✨ Multi-format file support (.pdf, .docx, .txt)  
-✨ Batch processing otomatis  
-✨ AI-based academic correction (Gemini 2.5 Flash)  
-✨ Structured evaluation berdasarkan rubrik laporan  
-✨ Folder-based processing system  
-✨ Retry mechanism untuk API overload  
-✨ Rate-limit safe execution  
+✨ Multi-format support (.pdf, .docx, .txt)
+✨ Batch processing otomatis
+✨ AI-powered academic correction (Gemini 2.5 Flash)
+✨ Evaluation berbasis rubrik ilmiah
+✨ Folder-based processing system
+✨ Retry handling untuk API overload
+✨ Rate-limit safe execution
 
 ---
 
 ## 🧠 System Workflow
 
 ```
-
 📁 Folder Laporan
-↓
+      ↓
 📄 File Reader (PDF / DOCX / TXT)
-↓
+      ↓
 🔗 Batch Generator (4 file/batch)
-↓
-🧾 Text Aggregation per Batch
-↓
+      ↓
+🧾 Text Aggregation
+      ↓
 🤖 Gemini AI Processing
-↓
+      ↓
 📊 Output Koreksi Akademik
-
-````
+```
 
 ---
 
 ## 📦 Installation
 
 ### 1. Clone Repository
+
 ```bash
 git clone https://github.com/username/ai-korektor.git
 cd ai-korektor
-````
+```
 
 ---
 
-### 2. Install Dependencies
+## 🐍 Setup Virtual Environment (RECOMMENDED)
+
+### 2. Buat virtual environment
+
+```bash
+python -m venv venv
+```
+
+---
+
+### 3. Aktifkan venv
+
+#### Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+#### Mac / Linux:
+
+```bash
+source venv/bin/activate
+```
+
+---
+
+### 4. Install dependencies
 
 ```bash
 pip install google-genai python-dotenv pypdf python-docx
+```
+
+---
+
+### 5. (Optional) Simpan requirements
+
+```bash
+pip freeze > requirements.txt
 ```
 
 ---
@@ -79,14 +113,14 @@ GEMINI_API_KEY=your_api_key_here
 
 ---
 
-## 🔐 How to Get Gemini API Key
+## 🔐 Cara Mendapatkan Gemini API Key
 
-1. Kunjungi Google AI Studio
+1. Buka Google AI Studio
    👉 [https://aistudio.google.com/](https://aistudio.google.com/)
 
 2. Login dengan akun Google
 
-3. Masuk menu:
+3. Pilih menu:
 
    ```
    Get API Key
@@ -98,7 +132,7 @@ GEMINI_API_KEY=your_api_key_here
    Create API Key
    ```
 
-5. Copy API Key dan simpan di `.env`
+5. Copy API key dan masukkan ke `.env`
 
 ---
 
@@ -115,30 +149,30 @@ GEMINI_API_KEY=your_api_key_here
 
 ## 🧪 How It Works
 
-### 📌 1. File Reading Engine
+### 1. File Reader
 
-* PDF → PyPDF Reader
-* DOCX → python-docx parser
-* TXT → native file reader
+* PDF → PyPDF
+* DOCX → python-docx
+* TXT → native reader
 
 ---
 
-### 📌 2. Batch Processing
+### 2. Batch Processing
 
-```text
-1 batch = 4 file laporan
+```
+1 batch = 4 file
 ```
 
 Tujuan:
 
 * Menghindari rate limit API
-* Efisiensi request ke Gemini
+* Efisiensi request Gemini
 
 ---
 
-### 📌 3. AI Processing (Gemini 2.5 Flash)
+### 3. AI Processing (Gemini 2.5 Flash)
 
-Setiap batch dikirim dengan format:
+Format input ke AI:
 
 ```
 ===== FILE: nama_file =====
@@ -161,25 +195,25 @@ AI melakukan koreksi berdasarkan:
 
 ### 🎯 Kesesuaian Judul
 
-* Relevansi isi terhadap topik
-* Konsistensi tujuan penelitian
+* Relevansi isi
+* Konsistensi tujuan
 
 ### 🔬 Kualitas Ilmiah
 
 * Validitas metode
-* Ketepatan konsep teknis
+* Ketepatan konsep
 * Logika eksperimen
 
 ### ✍️ Bahasa Akademik
 
-* Formalitas penulisan
-* Konsistensi istilah ilmiah
-* Bebas bahasa non-formal
+* Formalitas bahasa
+* Konsistensi istilah
+* Gaya ilmiah
 
 ### 🔄 Alur Logika
 
-* Flow penelitian runtut
-* Tidak ada missing explanation
+* Struktur runtut
+* Tidak ada missing flow
 
 ---
 
@@ -193,11 +227,11 @@ python main.py
 
 ## 🧾 Input Example
 
-```text
-Masukkan judul praktikum acuan :
+```
+Masukkan judul praktikum acuan:
 Analisis Drilling Activity dan Casing Trip Menggunakan Machine Learning
 
-Masukkan folder laporan :
+Masukkan folder laporan:
 ./laporan_praktikum
 ```
 
@@ -206,11 +240,10 @@ Masukkan folder laporan :
 ## 📤 Output Example
 
 ```
-======================================
 MEMPROSES BATCH 1
-======================================
+====================
 
-FILE:
+FILES:
 - laporan_1.pdf
 - laporan_2.docx
 
@@ -222,10 +255,11 @@ HASIL KOREKSI:
 
 ## ⚠️ Important Notes
 
-* Gunakan API key pribadi (jangan di-push ke GitHub)
+* Jangan commit `.env` ke GitHub
+* Gunakan API key pribadi
 * Batch size default: 4 file
 * Delay antar request: 3 detik
-* Format file harus valid (.pdf/.docx/.txt)
+* Pastikan format file valid
 
 ---
 
@@ -236,19 +270,18 @@ HASIL KOREKSI:
 * PyPDF 📄
 * python-docx 📝
 * dotenv 🔐
+* venv 🧪
 
 ---
 
 ## 📌 License
 
-This project is licensed under the MIT License.
+MIT License
 
 ---
 
 ## ⭐ Purpose
 
-Project ini dibuat untuk:
-
 * Automasi koreksi laporan praktikum
 * Membantu dosen/asisten praktikum
-* Meningkatkan kualitas penulisan akademik mahasiswa
+* Standarisasi laporan akademik mahasiswa
